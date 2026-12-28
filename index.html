@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="PorehqCRg5NrBsVYUgPfuvt_CvtC6CRhT_uTnqxITfI" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CricketX Esports — IPL / T20 NRR Calculator, 120 FPS Keymapper &amp; Gaming Card Studio</title>
+  <meta name="description" content="Cricket NRR &amp; T20/IPL qualification target solver, 120 FPS BGMI/Free Fire/CODM sensitivity + HyperCast keymapper presets, live Hz FPS meter, and viral gaming meme/card studio with Three.js 3D graphics." />
+  <meta name="keywords" content="ipl nrr calculator, t20 world cup net run rate calculator, 120 fps bgmi sensitivity config, free fire headshot keymapper, gaming card maker, cricket meme generator" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CricketX Esports",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="ads-config.js"></script>
+  <script defer src="ad-bridge.js"></script>
+</head>
+<body>
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div id="loader-overlay" class="loader-overlay hidden" role="status" aria-live="polite">
+    <div class="reactor-wrap">
+      <svg class="reactor-svg" viewBox="0 0 156 156">
+        <circle class="ring r-track" cx="78" cy="78" r="60" />
+        <circle id="loader-ring-prog" class="ring r-prog" cx="78" cy="78" r="60" />
+        <circle class="ring r1" cx="78" cy="78" r="46" />
+        <circle class="ring r2" cx="78" cy="78" r="32" />
+      </svg>
+      <div id="loader-pct" class="loader-pct">0%</div>
+    </div>
+    <h3 id="loader-title" style="margin:0;">Running Telemetry</h3>
+    <div class="prog-track"><div id="loader-bar" class="prog-fill"></div></div>
+    <p id="loader-sub" class="muted" style="margin:0;">Computing scenario...</p>
+    <div class="stage-row">
+      <span id="st-0" class="st-chip on">1. Sample</span>
+      <span id="st-1" class="st-chip">2. Simulate</span>
+      <span id="st-2" class="st-chip">3. Ready</span>
+    </div>
+    <button id="btn-loader-cancel" class="btn sm glass" type="button">Cancel</button>
+  </div>
+
+  <div id="toast-bar" class="toast hidden"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-orb" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">CRICKETX <span>ESPORTS 3D</span></div>
+        <div class="brand-sub">IPL/T20 NRR Solver · 120 FPS Keymapper Config · Match Card Studio</div>
+      </div>
+    </div>
+    <div class="pill-live" id="ad-live-badge">PRO ARENA ENGINE · SAFE ADS</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-tag">THREE.JS 3D MOTION · CRICKET ANALYTICS &amp; 120 FPS ESPORTS</div>
+      <h1>IPL/T20 Net Run Rate, 120 FPS Config &amp; <span class="grad">Match Card Studio</span></h1>
+      <p>
+        Accurate Cricket Net Run Rate (NRR) aur qualify chase overs nikaalo, BGMI / Free Fire / CODM ke liye 120 FPS Gyro + Keymapper JSON export karo, live display Hz check karo, aur HD Match/Meme banner banao.
+      </p>
+    </section>
+
+    <nav class="tabs-bar" aria-label="CricketX modules">
+      <button class="tab-btn active" data-tab="nrr" type="button" data-ad-action="1">IPL / T20 NRR &amp; Qualify Solver</button>
+      <button class="tab-btn" data-tab="esports" type="button" data-ad-action="1">120 FPS Sensitivity &amp; Keymapper</button>
+      <button class="tab-btn" data-tab="cards" type="button" data-ad-action="1">Gaming Card &amp; Meme Studio</button>
+    </nav>
+
+    <!-- TAB 1: CRICKET NRR & QUALIFY TARGET -->
+    <section id="panel-nrr" class="studio-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Cricket Net Run Rate (NRR) Calculator</h2>
+          <p class="muted">Enter Runs &amp; Overs (cricket dot notation: <code>19.4</code> = 19 overs + 4 balls; All-Out = full 20 overs).</p>
+          <div class="field-grid">
+            <div class="field"><label>Total Runs Scored</label><input id="nrr-rs" type="number" class="in-dark" value="1845" min="0" /></div>
+            <div class="field"><label>Overs Faced (e.g. 194.2)</label><input id="nrr-of" type="text" class="in-dark" value="192.4" /></div>
+            <div class="field"><label>Total Runs Conceded</label><input id="nrr-rc" type="number" class="in-dark" value="1760" min="0" /></div>
+            <div class="field"><label>Overs Bowled (e.g. 196.0)</label><input id="nrr-ob" type="text" class="in-dark" value="198.0" /></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Run Rate For</div><div id="out-rr-for" class="metric-val">0.000</div></div>
+            <div class="metric-box"><div class="metric-label">Run Rate Against</div><div id="out-rr-ag" class="metric-val">0.000</div></div>
+            <div class="metric-box"><div class="metric-label">Net Run Rate (NRR)</div><div id="out-nrr" class="metric-val red">+0.000</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Must-Win Qualification Margin Simulator</h2>
+          <p class="muted">Scenario calculator: find exact overs to chase today's target to beat a rival's NRR.</p>
+          <div class="field-grid">
+            <div class="field"><label>Target Rival NRR</label><input id="sim-rival-nrr" type="number" class="in-dark" value="0.950" step="0.01" /></div>
+            <div class="field"><label>Opponent 1st Inn. Score</label><input id="sim-target" type="number" class="in-dark" value="176" min="1" /></div>
+            <div class="field"><label>Match Max Overs</label><input id="sim-max-ov" type="number" class="in-dark" value="20" min="1" max="50" /></div>
+          </div>
+          <div class="row">
+            <button id="btn-sim-run" class="btn accent" type="button" data-ad-action="1">Run Qualification Solver (0% → 100%)</button>
+          </div>
+          <div class="metric-box" style="margin-top:12px;">
+            <div class="metric-label">Qualification Scenario Verdict</div>
+            <div id="out-sim-verdict" class="metric-val cyan" style="font-size:16px;">Click Run Qualification Solver above</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 120 FPS SENSITIVITY & KEYMAPPER -->
+    <section id="panel-esports" class="studio-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2>120 FPS Pro Sensitivity &amp; Keymap Exporter</h2>
+          <p class="muted">Pick title &amp; claw grip to generate balanced No-Recoil ADS + Gyroscope presets &amp; downloadable HyperCast/Android keymap JSON.</p>
+          <div class="field-grid">
+            <div class="field"><label>Game Title</label>
+              <select id="es-game" class="sel-dark" style="width:100%;">
+                <option value="bgmi">BGMI / PUBG Mobile (120 FPS)</option>
+                <option value="ff">Free Fire MAX (Ultra HS)</option>
+                <option value="codm">COD Mobile (MP / BR)</option>
+              </select>
+            </div>
+            <div class="field"><label>Control Grip</label>
+              <select id="es-grip" class="sel-dark" style="width:100%;">
+                <option value="4claw">4-Finger Claw + Gyro</option>
+                <option value="5claw">5-Finger Tablet / Monitor</option>
+                <option value="thumb">2-Thumb Standard</option>
+              </select>
+            </div>
+            <div class="field"><label>Sensitivity Boost %</label>
+              <input id="es-boost" type="number" class="in-dark" value="100" min="60" max="150" />
+            </div>
+          </div>
+          <div id="es-out-grid" class="metric-grid"></div>
+          <div class="row">
+            <button id="btn-es-copy" class="btn accent" type="button" data-ad-action="1">Copy Pro Config</button>
+            <button id="btn-es-json" class="btn pink" type="button" data-ad-action="1">Export Keymapper JSON</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live Display Refresh Rate (Hz) &amp; Frame Pacing Test</h2>
+          <p class="muted">Measures true browser VSync frame interval (60Hz / 90Hz / 120Hz / 144Hz) + stability score.</p>
+          <div class="row">
+            <button id="btn-fps-bench" class="btn accent" type="button" data-ad-action="1">Run 60/120Hz Frame Benchmark</button>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Detected Display FPS</div><div id="fps-hz" class="metric-val red">-- Hz</div></div>
+            <div class="metric-box"><div class="metric-label">Frame Time</div><div id="fps-ms" class="metric-val cyan">-- ms</div></div>
+            <div class="metric-box"><div class="metric-label">Sync Stability</div><div id="fps-stab" class="metric-val">--%</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GAMING CARD & MEME STUDIO -->
+    <section id="panel-cards" class="studio-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2>Cricket &amp; Esports Highlight Card / Meme Generator</h2>
+          <p class="muted">Create crisp social cards, MOTM posters, or match-day memes cleanly in browser.</p>
+          <div class="field-grid">
+            <div class="field"><label>Top Headline</label><input id="mc-top" type="text" class="in-dark" value="CLUTCH CHASE UNLOCKED" /></div>
+            <div class="field"><label>Bottom Caption</label><input id="mc-bot" type="text" class="in-dark" value="78* OFF 31 BALLS · ZERO MERCY" /></div>
+            <div class="field"><label>Badge / Stat Tag</label><input id="mc-badge" type="text" class="in-dark" value="MVP · SR 251.6" /></div>
+            <div class="field"><label>Custom Photo (Optional)</label><input id="mc-file" type="file" accept="image/*" class="in-dark" /></div>
+          </div>
+          <div class="row">
+            <button id="btn-mc-render" class="btn glass" type="button">Refresh Preview</button>
+            <button id="btn-mc-export" class="btn accent" type="button" data-ad-action="1">Download HD Card PNG (0% → 100%)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live 16:9 Card Canvas Preview</h2>
+          <div class="canvas-stage">
+            <canvas id="cx-card-canvas" width="960" height="540"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card faq-card">
+      <h2>FAQ &amp; Network Hub</h2>
+      <details open>
+        <summary>How does CricketX convert cricket overs like 19.4 into exact NRR math?</summary>
+        <p class="muted">In cricket, <code>19.4</code> overs equals <code>19 + 4/6 = 19.6667</code> decimal overs — never 19.4 tenths! CricketX parses valid ball counts (<code>.0</code> to <code>.5</code>) accurately before dividing runs.</p>
+      </details>
+      <details>
+        <summary>Can I load the exported Keymapper JSON into HyperCast or PC-to-Android keymappers?</summary>
+        <p class="muted">Yes — the JSON exports standard WASD movement + aim/fire coordinates compatible with desktop Android screen streamers like HyperCast Studio.</p>
+      </details>
+      <div class="cross-hub">
+        <span><b>Network Studios:</b></span>
+        <a href="https://omniforge-studio-3d.vercel.app/" target="_blank" rel="noopener">OmniForge Studio</a>
+        <a href="https://goldpulse-tools.vercel.app/" target="_blank" rel="noopener">GoldPulse Utilities</a>
+        <a href="https://promptforge-ai.vercel.app/" target="_blank" rel="noopener">PromptForge AI</a>
+        <a href="https://hypercast-studio.vercel.app/" target="_blank" rel="noopener">HyperCast 1080p60</a>
+        <a href="https://pocketverse-hub.vercel.app/" target="_blank" rel="noopener">PocketVerse Hub</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="motion3d.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
